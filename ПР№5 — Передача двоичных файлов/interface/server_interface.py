@@ -1,0 +1,102 @@
+#! Разработчик: Дмитриев А.С., курсант 431 гр. ТАТК ГА — филлиал МГТУ ГА
+#! GitHub: github.com/eaxander
+
+#! Практическая работа №5 — Передача двоичных файлов
+
+
+from PyQt5 import QtCore, QtGui, QtWidgets
+
+
+class Ui_MainWindow(object):
+    def setupUi(self, MainWindow):
+        MainWindow.setObjectName("MainWindow")
+        MainWindow.resize(500, 405)
+        MainWindow.setMinimumSize(QtCore.QSize(500, 405))
+        MainWindow.setMaximumSize(QtCore.QSize(500, 405))
+        self.centralwidget = QtWidgets.QWidget(MainWindow)
+        self.centralwidget.setObjectName("centralwidget")
+        self.verticalLayout_10 = QtWidgets.QVBoxLayout(self.centralwidget)
+        self.verticalLayout_10.setObjectName("verticalLayout_10")
+        self.frame = QtWidgets.QFrame(self.centralwidget)
+        self.frame.setMinimumSize(QtCore.QSize(0, 0))
+        self.frame.setFrameShape(QtWidgets.QFrame.StyledPanel)
+        self.frame.setFrameShadow(QtWidgets.QFrame.Raised)
+        self.frame.setObjectName("frame")
+        self.verticalLayout = QtWidgets.QVBoxLayout(self.frame)
+        self.verticalLayout.setObjectName("verticalLayout")
+        self.frame_4 = QtWidgets.QFrame(self.frame)
+        self.frame_4.setFrameShape(QtWidgets.QFrame.StyledPanel)
+        self.frame_4.setFrameShadow(QtWidgets.QFrame.Raised)
+        self.frame_4.setObjectName("frame_4")
+        self.verticalLayout_3 = QtWidgets.QVBoxLayout(self.frame_4)
+        self.verticalLayout_3.setObjectName("verticalLayout_3")
+        self.label_5 = QtWidgets.QLabel(self.frame_4)
+        self.label_5.setObjectName("label_5")
+        self.verticalLayout_3.addWidget(self.label_5)
+        self.pte_message = QtWidgets.QPlainTextEdit(self.frame_4)
+        self.pte_message.setObjectName("pte_message")
+        self.verticalLayout_3.addWidget(self.pte_message)
+        self.verticalLayout.addWidget(self.frame_4)
+        self.line_3 = QtWidgets.QFrame(self.frame)
+        self.line_3.setFrameShape(QtWidgets.QFrame.HLine)
+        self.line_3.setFrameShadow(QtWidgets.QFrame.Sunken)
+        self.line_3.setObjectName("line_3")
+        self.verticalLayout.addWidget(self.line_3)
+        self.frame_8 = QtWidgets.QFrame(self.frame)
+        self.frame_8.setFrameShape(QtWidgets.QFrame.StyledPanel)
+        self.frame_8.setFrameShadow(QtWidgets.QFrame.Raised)
+        self.frame_8.setObjectName("frame_8")
+        self.verticalLayout_4 = QtWidgets.QVBoxLayout(self.frame_8)
+        self.verticalLayout_4.setObjectName("verticalLayout_4")
+        self.btn_selectFile = QtWidgets.QPushButton(self.frame_8)
+        self.btn_selectFile.setMinimumSize(QtCore.QSize(0, 27))
+        self.btn_selectFile.setMaximumSize(QtCore.QSize(16777215, 27))
+        self.btn_selectFile.setToolTip("")
+        self.btn_selectFile.setObjectName("btn_selectFile")
+        self.verticalLayout_4.addWidget(self.btn_selectFile)
+        self.btn_startServer = QtWidgets.QPushButton(self.frame_8)
+        self.btn_startServer.setMinimumSize(QtCore.QSize(130, 27))
+        self.btn_startServer.setMaximumSize(QtCore.QSize(16777215, 27))
+        self.btn_startServer.setToolTip("")
+        self.btn_startServer.setObjectName("btn_startServer")
+        self.verticalLayout_4.addWidget(self.btn_startServer)
+        self.frame_10 = QtWidgets.QFrame(self.frame_8)
+        self.frame_10.setFrameShape(QtWidgets.QFrame.StyledPanel)
+        self.frame_10.setFrameShadow(QtWidgets.QFrame.Raised)
+        self.frame_10.setObjectName("frame_10")
+        self.verticalLayout_2 = QtWidgets.QVBoxLayout(self.frame_10)
+        self.verticalLayout_2.setContentsMargins(0, 0, 0, 0)
+        self.verticalLayout_2.setSpacing(12)
+        self.verticalLayout_2.setObjectName("verticalLayout_2")
+        self.btn_sendFile = QtWidgets.QPushButton(self.frame_10)
+        self.btn_sendFile.setMinimumSize(QtCore.QSize(0, 27))
+        self.btn_sendFile.setMaximumSize(QtCore.QSize(16777215, 30))
+        self.btn_sendFile.setToolTip("")
+        self.btn_sendFile.setObjectName("btn_sendFile")
+        self.verticalLayout_2.addWidget(self.btn_sendFile)
+        self.verticalLayout_4.addWidget(self.frame_10)
+        self.verticalLayout.addWidget(self.frame_8)
+        self.verticalLayout_10.addWidget(self.frame)
+        MainWindow.setCentralWidget(self.centralwidget)
+
+        self.retranslateUi(MainWindow)
+        QtCore.QMetaObject.connectSlotsByName(MainWindow)
+
+    def retranslateUi(self, MainWindow):
+        _translate = QtCore.QCoreApplication.translate
+        MainWindow.setWindowTitle(_translate("MainWindow", "FileTransfer — Сервер"))
+        self.label_5.setText(_translate("MainWindow", "Сообщения"))
+        self.pte_message.setPlaceholderText(_translate("MainWindow", "Поле для входящих сообщений ..."))
+        self.btn_selectFile.setText(_translate("MainWindow", "Выбрать файл"))
+        self.btn_startServer.setText(_translate("MainWindow", "Открыть сервер"))
+        self.btn_sendFile.setText(_translate("MainWindow", "Отправить файл"))
+
+
+if __name__ == "__main__":
+    import sys
+    app = QtWidgets.QApplication(sys.argv)
+    MainWindow = QtWidgets.QMainWindow()
+    ui = Ui_MainWindow()
+    ui.setupUi(MainWindow)
+    MainWindow.show()
+    sys.exit(app.exec_())
